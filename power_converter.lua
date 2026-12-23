@@ -1,521 +1,222 @@
-node_positions = {}
+--------------------------------------------------
+-- Copyright (C) 2022-2026 DustyBagel aka Bob64 --
+-- See license.txt for details.                 --
+--------------------------------------------------
 
-local elepower_users = {
-	["elepower_dynamics:conduit"] = true,
-	["elepower_dynamics:conduit_wall"] = true,
-	["elepower_dynamics:conduit_dirt_with_grass"] = true,
-	["elepower_dynamics:conduit_dirt_with_dry_grass"] = true,
-	["elepower_dynamics:conduit_stone_block"] = true,
-	["elepower_dynamics:conduit_stone_block_desert"] = true,
-	["elepower_lighting:conduit_iron_thin"] = true,
-	["elepower_lighting:conduit_iron_thick"] = true,
-	["elepower_lighting:conduit_steel_thin"] = true,
-	["elepower_lighting:conduit_steel_thick"] = true,
-	["elepower_lighting:conduit_gold_thin"] = true,
-	["elepower_lighting:conduit_gold_thick"] = true,
-	["elepower_lighting:conduit_wood_thin"] = true,
-	["elepower_lighting:conduit_wood_thick"] = true,
-	["elepower_farming:harvester"] = true,
-	["elepower_farming:harvester_active"] = true,
-	["elepower_farming:tree_processor"] = true,
-	["elepower_farming:planter"] = true,
-	["elepower_farming:spawner"] = true,
-	["elepower_lighting:bulb_incandescent"] = true,
-	["elepower_lighting:bulb_incandescent_active"] = true,
-	["elepower_dynamics:uv_bulb"] = true,
-	["elepower_dynamics:uv_bulb_active"] = true,
-	["elepower_lighting:bulb_cf"] = true,
-	["elepower_lighting:bulb_cf_active"] = true,
-	["elepower_lighting:fluro_light_bank"] = true,
-	["elepower_lighting:fluro_light_bank_active"] = true,
-	["elepower_lighting:bulb_led"] = true,
-	["elepower_lighting:bulb_led_active"] = true,
-	["elepower_lighting:led_light_panel"] = true,
-	["elepower_lighting:led_light_panel_active"] = true,
-	["elepower_lighting:led_light_panel_colored"] = true,
-	["elepower_lighting:led_light_panel_colored_active"] = true,
-	["elepower_lighting:led_1x3_light_panel"] = true,
-	["elepower_lighting:led_1x3_light_panel_active"] = true,
-	["elepower_lighting:led_2x3_light_panel"] = true,
-	["elepower_lighting:led_2x3_light_panel_active"] = true,
-	["elepower_lighting:incandescent_floodlight_xp0_yp0"] = true,
-	["elepower_lighting:incandescent_floodlight_xp45_yp0"] = true,
-	["elepower_lighting:incandescent_floodlight_xn45_yp0"] = true,
-	["elepower_lighting:incandescent_floodlight_xp45_yp20"] = true,
-	["elepower_lighting:incandescent_floodlight_xn45_yp20"] = true,
-	["elepower_lighting:incandescent_floodlight_xp45_yn20"] = true,
-	["elepower_lighting:incandescent_floodlight_xn45_yn20"] = true,
-	["elepower_lighting:incandescent_floodlight_xp0_yn20"] = true,
-	["elepower_lighting:incandescent_floodlight_xp0_yp20"] = true,
-	["elepower_lighting:incandescent_floodlight_xp0_yp0_active"] = true,
-	["elepower_lighting:incandescent_floodlight_xp45_yp0_active"] = true,
-	["elepower_lighting:incandescent_floodlight_xn45_yp0_active"] = true,
-	["elepower_lighting:incandescent_floodlight_xp45_yp20_active"] = true,
-	["elepower_lighting:incandescent_floodlight_xn45_yp20_active"] = true,
-	["elepower_lighting:incandescent_floodlight_xp45_yn20_active"] = true,
-	["elepower_lighting:incandescent_floodlight_xn45_yn20_active"] = true,
-	["elepower_lighting:incandescent_floodlight_xp0_yn20_active"] = true,
-	["elepower_lighting:incandescent_floodlight_xp0_yp20_active"] = true,
-	["elepower_lighting:cf_floodlight_xp0_yp0_active"] = true,
-	["elepower_lighting:led_floodlight_xp0_yp0_active"] = true,
-	["elepower_machines:alloy_furnace"] = true,
-	["elepower_machines:alloy_furnace_active"] = true,
-	["elepower_machines:canning_machine"] = true,
-	["elepower_machines:compressor"] = true,
-	["elepower_machines:electrolyzer"] = true,
-	["elepower_machines:evaporator"] = true,
-	["elepower_machines:evaporator_active"] = true,
-	["elepower_machines:furnace"] = true,
-	["elepower_machines:furnace_active"] = true,
-	["elepower_machines:lava_cooler"] = true,
-	["elepower_machines:pcb_plant"] = true,
-	["elepower_machines:pcb_plant_active"] = true,
-	["elepower_machines:pulverizer"] = true,
-	["elepower_machines:pulverizer_active"] = true,
-	["elepower_machines:pump"] = true,
-	["elepower_machines:sawmill"] = true,
-	["elepower_machines:solderer"] = true, 
-	["elepower_mining:miner_controller"] = true,
-	["elepower_machines:power_cell_0"] = true,
-	["elepower_machines:power_cell_1"] = true,
-	["elepower_machines:power_cell_2"] = true,
-	["elepower_machines:power_cell_3"] = true,
-	["elepower_machines:power_cell_4"] = true,
-	["elepower_machines:power_cell_5"] = true,
-	["elepower_machines:power_cell_6"] = true,
-	["elepower_machines:power_cell_7"] = true,
-	["elepower_machines:power_cell_8"] = true,
-	["elepower_machines:hardened_power_cell_0"] = true,
-	["elepower_machines:hardened_power_cell_1"] = true,
-	["elepower_machines:hardened_power_cell_2"] = true,
-	["elepower_machines:hardened_power_cell_3"] = true,
-	["elepower_machines:hardened_power_cell_4"] = true,
-	["elepower_machines:hardened_power_cell_5"] = true,
-	["elepower_machines:hardened_power_cell_6"] = true,
-	["elepower_machines:hardened_power_cell_7"] = true,
-	["elepower_machines:hardened_power_cell_8"] = true,
-	["elepower_machines:reinforced_power_cell_0"] = true,
-	["elepower_machines:reinforced_power_cell_1"] = true,
-	["elepower_machines:reinforced_power_cell_2"] = true,
-	["elepower_machines:reinforced_power_cell_3"] = true,
-	["elepower_machines:reinforced_power_cell_4"] = true,
-	["elepower_machines:reinforced_power_cell_5"] = true,
-	["elepower_machines:reinforced_power_cell_6"] = true,
-	["elepower_machines:reinforced_power_cell_7"] = true,
-	["elepower_machines:reinforced_power_cell_8"] = true,
-	["elepower_machines:resonant_power_cell_0"] = true,
-	["elepower_machines:resonant_power_cell_1"] = true,
-	["elepower_machines:resonant_power_cell_2"] = true,
-	["elepower_machines:resonant_power_cell_3"] = true,
-	["elepower_machines:resonant_power_cell_4"] = true,
-	["elepower_machinesresonant_:power_cell_5"] = true,
-	["elepower_machines:resonant_power_cell_6"] = true,
-	["elepower_machines:resonant_power_cell_7"] = true,
-	["elepower_machines:resonant_power_cell_8"] = true,
-	["elepower_machines:super_power_cell_0"] = true,
-	["elepower_machines:super_power_cell_1"] = true,
-	["elepower_machines:super_power_cell_2"] = true,
-	["elepower_machines:super_power_cell_3"] = true,
-	["elepower_machines:super_power_cell_4"] = true,
-	["elepower_machines:super_power_cell_5"] = true,
-	["elepower_machines:super_power_cell_6"] = true,
-	["elepower_machines:super_power_cell_7"] = true,
-	["elepower_machines:super_power_cell_8"] = true,
-	["elepower_mining:miner_controller"] = true,
-	["elepower_nuclear:enrichment_plant"] = true,
-	["elepower_nuclear:reactor_power"] = true,
-	["elepower_wireless:dialler"] = true,
-	["elepower_wireless:dialler_active"] = true,
-	["elepower_wireless:matter_receiver"] = true,
-	["elepower_wireless:matter_receiver_active"] = true,
-	["elepower_wireless:matter_transmitter"] = true,
-	["elepower_wireless:matter_transmitter_active"] = true,
-	["elepower_wireless:station"] = true,
-	["technic_elepower_compat:power_converter"] = true,
-}
+--------------------------------------------------
+--       Technic Elepower Power Convertert      --
+--------------------------------------------------
 
--- Function to check if a node is an Elepower user
-local function is_elepower_user(node_name)
-    return elepower_users[node_name] ~= nil
+local debug_mode = true
+
+local function dump_info(meta)
+	local variables = {
+		"LV_EU_input", "LV_EU_supply", "LV_EU_demand",
+		"inrush", "usage", "output", "storage"
+	}
+	local text = ""
+	for index in ipairs(variables) do
+		local string = variables[index]
+		text = text .. "\n" .. string .. " = " .. meta:get_int(string)
+	end
+	core.chat_send_all(text)
 end
 
--- Function to check if a node is connected to an Elepower component
-local function is_connected_to_elepower_user(pos)
-    -- Define the positions of the neighboring nodes
-    local neighbors = {
-        {x = pos.x - 1, y = pos.y, z = pos.z},
-        {x = pos.x + 1, y = pos.y, z = pos.z},
-        {x = pos.x, y = pos.y - 1, z = pos.z},
-        {x = pos.x, y = pos.y + 1, z = pos.z},
-        {x = pos.x, y = pos.y, z = pos.z - 1},
-        {x = pos.x, y = pos.y, z = pos.z + 1},
-    }
-
-    -- Check each neighboring node
-    for _, neighbor in ipairs(neighbors) do
-        local node = core.get_node(neighbor)
-        if is_elepower_user(node.name) then
-            return true
-        end
-    end
-
-    -- No neighboring Elepower users were found
-    return false
-end
-
-local elepower_producers = {
-	["technic_elepower_compat:power_converter"] = true,
-	["elepower_solar:solar_generator"] = true,
-	["elepower_dynamics:conduit"] = true,
-	["elepower_dynamics:conduit_wall"] = true,
-	["elepower_dynamics:conduit_dirt_with_grass"] = true,
-	["elepower_dynamics:conduit_dirt_with_dry_grass"] = true,
-	["elepower_dynamics:conduit_stone_block"] = true,
-	["elepower_dynamics:conduit_stone_block_desert"] = true,
-	["elepower_lighting:conduit_iron_thin"] = true,
-	["elepower_lighting:conduit_iron_thick"] = true,
-	["elepower_lighting:conduit_steel_thin"] = true,
-	["elepower_lighting:conduit_steel_thick"] = true,
-	["elepower_lighting:conduit_gold_thin"] = true,
-	["elepower_lighting:conduit_gold_thick"] = true,
-	["elepower_lighting:conduit_wood_thin"] = true,
-	["elepower_lighting:conduit_wood_thick"] = true,
-}
-
--- Function to check if a node is an Elepower producer
-local function is_elepower_producer(node_name)
-    return elepower_producers[node_name] ~= nil
-end
-
--- Function to check if a node is connected to an Elepower producer
-local function is_connected_to_elepower_producer(pos)
-    -- Define the positions of the neighboring nodes
-    local neighbors = {
-        {x = pos.x - 1, y = pos.y, z = pos.z},
-        {x = pos.x + 1, y = pos.y, z = pos.z},
-        {x = pos.x, y = pos.y - 1, z = pos.z},
-        {x = pos.x, y = pos.y + 1, z = pos.z},
-        {x = pos.x, y = pos.y, z = pos.z - 1},
-        {x = pos.x, y = pos.y, z = pos.z + 1},
-    }
-
-    -- Check each neighboring node
-    for _, neighbor in ipairs(neighbors) do
-        local node = core.get_node(neighbor)
-        if is_elepower_producer(node.name) then
-            return true
-        end
-    end
-
-    -- No neighboring Elepower producers were found
-    return false
-end
-
-core.register_on_player_receive_fields(function(player, formname, fields)
-    if formname ~= "technic_elepower_compat:power_converter" then
-        -- If the formname does not match, do nothing
-        return
-    end
-
-    -- Get the position of the node that the player was interacting with
-    local pos = node_positions[player:get_player_name()]
-
-    -- Get the metadata of the node
-    local meta = core.get_meta(pos)
-
-    -- Check which button was pressed and update the metadata accordingly
-    if fields.toggle_direction then
-		if meta:get_string("state") == "on" then
-			core.chat_send_player(player:get_player_name(), "You must turn off the power converter before changing the conversion direction.")
-			return
-		end
-        local current_direction = meta:get_string("conversion_direction")
-        if current_direction == "technic_to_elepower" then
-            meta:set_string("conversion_direction", "elepower_to_technic")
-			meta:set_int("inrush", 1000)
-			meta:set_int("output", 0)
-            core.chat_send_player(player:get_player_name(), "Power converter conversion direction set to elepower_to_technic.")
-        else
-            meta:set_string("conversion_direction", "technic_to_elepower")
-
-            core.chat_send_player(player:get_player_name(), "Power converter conversion direction set to technic_to_elepower.")
-        end
-    elseif fields.toggle_on_off then
-        local current_state = meta:get_string("state")
-        if current_state == "on" then
-			meta:set_int("LV_EU_supply", 0)
-			meta:set_int("LV_EU_demand", 0)
-			meta:set_int("usage", 0)
-			meta:set_int("inrush", 0)
-			meta:set_int("output", 0)
-			meta:set_string("state", "off")
-            core.chat_send_player(player:get_player_name(), "Power converter was turned off.")
-        else
-			local direction = meta:get_string("conversion_direction")
-			local en_input = tonumber(meta:get_string("en_input"))
-			if en_input == nil or en_input < 0 then
-				en_input = 0
-			end
-			if direction == "technic_to_elepower" then
-				meta:set_int("inrush", 0)
-				meta:set_int("output", 1000)
-				meta:set_int("LV_EU_demand", en_input)
-				meta:set_int("LV_EU_supply", 0)
-				meta:set_int("usage", en_input)
-			elseif direction == "elepower_to_technic" then
-				meta:set_int("inrush", 1000)
-				meta:set_int("output", 0)
-				meta:set_int("LV_EU_demand", 0)
-				meta:set_int("usage", en_input)
-            end
-			meta:set_string("state", "on")
-			core.chat_send_player(player:get_player_name(), "Power converter was turned on.")
-        end
-    elseif fields.set_en_input then
-		if fields.en_input == nil or fields.en_input == "" then
-			fields.en_input = "0"
-        	meta:set_string("en_input", "0")
-		else
-			local input_number = math.round(tonumber(fields.en_input))
-			if input_number == nil then
-				input_number = 0
-			end
-			fields.en_input = tostring(input_number)
-			meta:set_string("en_input", fields.en_input)
-		end
-        -- Send a chat message to the player
-        core.chat_send_player(player:get_player_name(), "Power converter Energy Input set to " .. fields.en_input .. ".")
-    end
-end)
-
-function get_formspec(pow_buffer)
-    return "size[5,4]" ..
-        "label[0,0;Storage: " .. pow_buffer.storage .. "/" .. pow_buffer.capacity .. "]" ..
-        "label[0,1;Output: " .. pow_buffer.usage .. "]" ..
-        "button[0,2;5,1;toggle;Toggle On/Off]"
-end
-
-local function run_conversion_logic(pos)
-	is_converting = true
-
-	local meta = core.get_meta(pos)
-	local state = meta:get_string("state")
-	local direction = meta:get_string("conversion_direction")
-	local en_input_str = meta:get_string("en_input")
-	local max_input = math.round(tonumber(en_input_str))
-	local eu_input = meta:get_int("LV_EU_input")
+local function set_infotext(pos, meta)
+	local on = meta:get_int("on")
+	local mode = meta:get_int("mode")
 	local capacity = ele.helpers.get_node_property(meta, pos, "capacity")
 	local storage = ele.helpers.get_node_property(meta, pos, "storage")
-	local status = "undefined"
 
-	local function set_infotext(pow_buffer)
-		meta:set_string("infotext",
-			("%s %s\n%s"):format("Power Converter", status,
-				ele.capacity_text(pow_buffer.capacity,
-					pow_buffer.storage
-				)
-			)
-		)
-	end
-
-	-- IMPORTANT NOTES
-	-- output appears to be like inrush but should be called outrush.
-
-	minetest.chat_send_all(
-		"Power Converter: LV Input = " .. (eu_input or "nil")
-		.. ", storage = " .. storage ..
-		", LV_DEMAND = " .. meta:get_int("LV_EU_demand") .. " LV_SUPPLY = " ..
-		meta:get_int("LV_EU_supply") .. " output = " .. meta:get_int("output") ..
-		" inrush = " .. meta:get_int("inrush") .. " usage = " .. meta:get_int("usage")
-		.. ", max_input = " .. max_input
-	)
-
-	--[[if state ~= "on" then
-		--meta:set_int("output", 0)
-		--meta:set_int("inrush", 0)
-		meta:set_int("usage", 0)
-		meta:set_int("LV_EU_supply", 0)
-		meta:set_int("LV_EU_demand", 0)
-		status = "Off 1"
-		set_infotext()
-		is_converting = false
-		meta:set_string("formspec", get_formspec(pow_buffer))
-		return
-	end]]
-
-	-- ALWAYS USE AS INTEGERS PLEASE!!!
-	-- cap is one less then the demand so we can use > instead of >=
-	local cap = max_input - 1
-	local dmd = max_input -- Demand
-
-	--TODO: Impment energy debit to keep track of correct
-	--      energy output and input.
-
-	-- Set up the power buffer.
-	local pow_buffer = {}
-	pow_buffer.capacity = capacity
-	pow_buffer.storage = storage
-	pow_buffer.usage = ele.helpers.get_node_property(meta, pos, "usage")
-	if direction == "technic_to_elepower" then
-		pow_buffer.en_input = meta:get_int("LV_EU_input")
-		if pow_buffer.en_input > cap then
-			pow_buffer.storage = pow_buffer.storage + dmd
-			if pow_buffer.storage < pow_buffer.capacity then
-				-- TODO: May cuase slight power loss in this case.
-				meta:set_int("storage", pow_buffer.storage)
+	local text = "Specialized Converter"
+	if on then
+		if mode == 1 then
+			-- Technic -> Elepower
+			local has_network = meta:get_string("network_id")
+			if has_network then
+				text = text.." Active"
 			else
-				meta:set_int("storage", pow_buffer.capacity)
+				text = test.."has no network"
 			end
-			status = "Active 2"
 		else
-			status = "Unpowered 3"			
-		end
-	elseif direction == "elepower_to_technic" then
-		meta:set_int("usage", dmd)
-		pow_buffer.en_input = ele.helpers.get_node_property(meta, pos, "usage")
-		if pow_buffer.storage > cap then
-			pow_buffer.storage = pow_buffer.storage - dmd
-			meta:set_int("LV_EU_supply", dmd)
-			meta:set_int("storage", pow_buffer.storage)
-			status = "Active 4"
-		else
-			meta:set_int("LV_EU_supply", 0)
-			status = "Unpowered 5"
+			-- Technic <- Elepower
+			if storage < meta:get_int("usage") then
+				text = text.." Out of Power"
+			else
+				text = text.." Active"
+			end
 		end
 	else
-		minetest.debug("Invalid conversion direction: " .. direction)
-		status = "Invalid Direction"
+		text = text.." Off"
 	end
 
-	set_infotext(pow_buffer)
-	meta:set_string("formspec", get_formspec(pow_buffer))
-	is_converting = false
+	text = text .. "\n" .. ele.capacity_text(capacity, storage)
+	meta:set_string("infotext", text)
+	if debug_mode then
+		dump_info(meta)
+	end
 end
 
-ele.register_machine("technic_elepower_compat:power_converter", {
-    description = "Power Converter",
-    tiles = {"converter_top.png", "converter_bottom.png", "converter_side.png"},
-    groups = {cracky=3, ele_machine = 1, ele_user = 1, ele_provider = 1, technic_machine=1, technic_lv=1},
-    on_rightclick = function(pos, node, clicker, itemstack, pointed_thing)
-        -- Store the position of the node that the player is interacting with
-        node_positions[clicker:get_player_name()] = pos
-
-        -- Get the metadata of the node
-        local meta = core.get_meta(pos)
-
-        -- Create the formspec
-        local formspec = "size[5,4]" ..
-            "button[0.5,-0.1;4,1;toggle_direction;Toggle Conversion Direction]" ..
-            "button[0.5,0.8;4,1;toggle_on_off;Toggle On/Off]" ..
-            "field[0.79,2.65;4,1;en_input;Energy Input;" .. meta:get_string("en_input") .. "]" ..
-            "button[0.5,3.15;4,1;set_en_input;Set EU Input]"
-
-        -- Show the formspec to the player
-        core.show_formspec(clicker:get_player_name(), "technic_elepower_compat:power_converter", formspec)
-    end,
-    on_construct = function(pos)
-		is_converting = false
-        local meta = core.get_meta(pos)
-        -- initialize en_input, state, and conversion_direction to default values
-        meta:set_string("en_input", "1000")
-        meta:set_string("state", "off")
-        meta:set_string("conversion_direction", "technic_to_elepower")
-		meta:set_int("inrush", 0)
-		meta:set_int("output", 1000)
-        -- start the timer
-        core.get_node_timer(pos):start(1.0)
-	    meta:set_string("pos", core.pos_to_string(pos))
-    end,
-
-    ele_capacity = 8000,
-    ele_usage = 0,
-    ele_inrush = 0,
-    ele_output = 1000,
-    connect_sides = {"right", "left", "back", "front", "bottom"},
-    sounds = default.node_sound_metal_defaults(),
-	
-	after_place_node = function(pos)
-        table.insert(node_positions, pos)
-    end,
-	
-	on_timer = function(pos, elapsed)
+local common = {
+	description = "A power converter for the two power systems.",
+	tiles = {
+		"converter_top.png",
+		"converter_side.png",
+		"converter_bottom.png",
+	},
+	paramtype2 = "facedir",
+	is_ground_content = false,
+	connected_sides = {
+		"left", "right"
+	},
+	ele_capacity = 8000,
+	ele_inrush = 0,
+	ele_output = 0,
+	ele_output = 0,
+	ele_no_automatic_ports = true,
+	on_construct = function(pos)
 		local meta = core.get_meta(pos)
-		local state = meta:get_string("state")
-		local direction = meta:get_string("conversion_direction")
-		local en_input_str = meta:get_string("en_input")
-		local en_input = tonumber(en_input_str)
-		local eu_input = meta:get_int("LV_EU_input")
-		local capacity   = ele.helpers.get_node_property(meta, pos, "capacity")
-		local inrush     = ele.helpers.get_node_property(meta, pos, "inrush")
-		local storage    = meta:get_int("storage")
-		local generation = ele.helpers.get_node_property(meta, pos, "usage")
-		local is_enabled = state == "on"
-		local pow_buffer = {capacity = capacity, storage = storage, usage = 0}
-		local status = "Idle"
+		local on = meta:set_int("on", 1)
+		local mode = meta:set_int("mode", 0)
+		local inrush = meta:set_int("inrush", 0)
+		local usage = meta:set_int("usage", 0)
+		local storage = meta:set_int("storage", 0)
+		local output = meta:set_int("output", 0)
+		local lv_supply = meta:set_int("LV_EU_supply", 0)
+		local lv_demand = meta:set_int("LV_EU_demand", 0)
+		set_infotext(pos, meta)
+	end,
+	technic_on_disable = function(pos, node)
+		local meta = core.get_meta(pos)
+		meta:set_int("LV_EU_demand", 0)
+		meta:set_int("LV_EU_supply", 0)
+		meta:set_int("inrush", 0)
+		meta:set_int("output", 0)
+		meta:set_int("usage", 0)
+		set_infotext(pos, meta)
+	end,
+}
 
-		local function set_infotext()
-			meta:set_string("infotext", ("%s %s\n%s"):format("Power Converter", status, ele.capacity_text(capacity, pow_buffer.storage)))
-		end
-		
-		if en_input == nil or en_input < 0 then
-			en_input = 0
-			meta:set_string("en_input", "0")
-		end
+local t_to_e = {
+	groups = {
+		snappy=2, choppy=2, oddly_breakable_by_hand=2,
+		technic_lv=1, technic_machine=1, ele_machine=1,
+		ele_provider=1,
+	},
+	technic_run = function(pos, node)
+		-- IDEA: Make this work in such a way where you can simply
+		-- handle both conversions simply by switching the names of
+		-- the variables we change right? Like we simply swich the
+		-- names of the variables depending on the mode and then
+		-- we do the same calculations?
+		local capacity_max = 8000
+		local meta = core.get_meta(pos)
+		local on = meta:get_int("on")
+		local draw_rate = 1000
+		local rate = 1.0
 
-		-- this is commented because it is a conversion limiter and is not currently ready to be used.
-		--[[if en_input > 1000  then
-			en_input = 1000
-			meta:set_string("en_input", "1000")
-		end ]]
-	
-		--if is_enabled then
-		--	pow_buffer.usage = generation
-		--	pow_buffer.storage = pow_buffer.storage + pow_buffer.usage
-		--	if pow_buffer.storage > capacity then
-		--		pow_buffer.storage = capacity
-		--	end
-		--	status = "Active 0"
-		--end
-
-		--meta:set_string("formspec", get_formspec(pow_buffer))
-		--meta:set_string("infotext", ("%s %s\n%s"):format("Test Node", status, ele.capacity_text(capacity, pow_buffer.storage)))
-		--meta:set_int("storage", pow_buffer.storage)
-		
-		--meta:set_string("infotext", ("%s %s\n%s"):format("Power Converter", status, ele.capacity_text(capacity, pow_buffer.storage)))
-		
-		if is_converting == true then
-			minetest.chat_send_all("Conversion logic took too long.")
-			return false
+		if not on then
+			meta:set_int("LV_EU_demand", 0)
+			meta:set_int("usage", 0)
+			return
 		end
 
-		if state == "on" and is_converting == false then
-			run_conversion_logic(pos)
-		elseif state == "off" and is_converting == false then
+		local mode = meta:get_int("mode")
+		local charge = draw_rate * rate
+
+		-- Technic -> Elepower
+		meta:set_int("LV_EU_supply", 0)
+		meta:set_int("LV_EU_demand", draw_rate)
+		meta:set_int("inrush", 0)
+		meta:set_int("usage", charge)
+		meta:set_int("output", 8000)
+
+		local full = false
+		
+		-- first, check if there is room for energy
+		core.chat_send_all("charge = "..charge)
+		if charge + meta:get_int("storage") > capacity_max then
+			-- No room, stop consuming energy
+			meta:set_int("LV_EU_demand", 0)
+			full = true
+		else
+			meta:set_int("LV_EU_demand", draw_rate)
+		end
+		-- NOTE: Technic seems to take 2 seconds to realize that we aren't
+		-- demanding energy anymore so maybe we wait 2 seconds before adding
+		-- to our cache?
+		if meta:get_int("LV_EU_input") >= draw_rate then
+			meta:set_int("storage", meta:get_int("storage") + charge)
+			if full then
+				core.chat_send_all(
+					"[Technic Elepower Compat] Technic energy recieved "..
+					"but there is no capacity for it."
+				)
+			end
+		end
+		set_infotext(pos, meta)
+	end,
+}
+
+local e_to_t = {
+	groups = {
+		snappy=2, choppy=2, oddly_breakable_by_hand=2,
+		technic_lv=1, technic_machine=1, ele_machine=1,
+		ele_user=1,
+	},
+	technic_run = function(pos, node)
+		local meta = core.get_meta(pos)
+		local capacity = ele.helpers.get_node_property(meta, pos, "capacity")
+		local on = meta:get_int("on")
+		local draw_rate = 1000
+		local rate = 1.0
+
+		if not on then
 			meta:set_int("usage", 0)
 			meta:set_int("LV_EU_supply", 0)
-			meta:set_int("LV_EU_demand", 0)
-			status = "Off 10"
-			set_infotext()
-		else
-			state = "off"
-			meta:set_int("usage", 0)
-			meta:set_int("LV_EU_demand", 0)
-			status = "off 3"
-			set_infotext()
+			return
 		end
-		
-		local timer = core.get_node_timer(pos)
-        timer:start(1.0)
-	end,
-})
 
-technic.register_machine("LV", "technic_elepower_compat:power_converter", technic.producer_receiver)
+		local mode = meta:get_int("mode")
+	
+		-- Elepower -> Technic
+		meta:set_int("LV_EU_demand", 0)
+		meta:set_int("inrush", draw_rate)
+		meta:set_int("usage", draw_rate)
+		meta:set_int("output", 0)
+
+		-- Check if there is energy to take from.
+		local possible_capacity = meta:get_int("storage") - draw_rate
+		if possible_capacity > -1 then
+			meta:set_int("storage", possible_capacity)
+			meta:set_int("LV_EU_supply", draw_rate * rate)
+		else
+			meta:set_int("LV_EU_supply", 0)
+		end
+		set_infotext(pos, meta)
+	end,
+}
+
+for k,v in pairs(common) do
+	t_to_e[k] = v
+	e_to_t[k] = v
+end
+
+ele.register_machine("technic_elepower_compat:technic_to_elepower_converter", t_to_e)
+technic.register_machine(
+	"LV", "technic_elepower_compat:technic_to_elepower_converter", technic.receiver
+)
+
+ele.register_machine("technic_elepower_compat:elepower_to_technic_converter", e_to_t)
+technic.register_machine(
+	"LV", "technic_elepower_compat:elepower_to_technic_converter", technic.producer
+)
 
 core.register_craft({
-    output = "technic_elepower_compat:power_converter",
-    recipe = {
-        {"group:battery", "elepower_dynamics:conduit", "group:battery"},
-        {"elepower_dynamics:wound_copper_coil", "technic:supply_converter", "elepower_dynamics:wound_copper_coil"},
-        {"group:battery", "elepower_dynamics:conduit", "group:battery"}
-    }
+	output = "technic_elepower_compat:technic_to_elepower_converter",
+	recipe = {
+		{"", "", ""},
+		{"", "", ""},
+		{"", "", ""}
+	}
 })
